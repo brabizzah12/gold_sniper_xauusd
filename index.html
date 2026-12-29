@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10130f">
+<meta name="description" content="GOLD SNIPER XAUUSD H1 swing-trading signal dashboard">
+<link rel="manifest" href="manifest.json">
+<title>GOLD SNIPER XAUUSD</title>
+<style>
+/* Generated using AppDeploy UI skill */
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--bg:#0c100d;--panel:#151b16;--panel2:#1b231c;--line:#303a30;--gold:#e6b84d;--gold2:#f4d27e;--text:#f2f2e9;--muted:#9ba69a;--green:#42d392;--red:#ff6868;--amber:#e9b64e}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#3a321b 0,transparent 36%),linear-gradient(145deg,#0b100d,#101711 60%,#0a0e0b);color:var(--text);font-family:Manrope, sans-serif;min-height:100vh}
+.wrap{max-width:760px;margin:auto;padding:22px 16px 44px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:5px 0 18px}
+.brand{display:flex;align-items:center;gap:11px}.mark{width:43px;height:43px;border:1px solid #8b6d2d;border-radius:12px;display:grid;place-items:center;color:var(--gold);font:800 24px 'Barlow Condensed';box-shadow:inset 0 0 20px #d6a83b18}
+h1{font:800 24px 'Barlow Condensed';letter-spacing:1.5px;margin:0}.sub{font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:2px}.pill{font:500 10px 'DM Mono';color:var(--amber);border:1px solid #76602d;padding:7px 9px;border-radius:20px}
+.hero{margin-top:20px;padding:20px;border:1px solid #5c4a25;border-radius:17px;background:linear-gradient(120deg,#211d12,#151b15 70%);position:relative;overflow:hidden}.hero:after{content:"XAU";position:absolute;right:12px;bottom:-30px;font:800 110px 'Barlow Condensed';color:#d6ad4210;pointer-events:none}
+.label{font-size:10px;letter-spacing:2px;color:var(--muted);font-weight:700}.price{font:700 39px 'DM Mono';letter-spacing:-2px;margin:8px 0 2px}.change{font:500 12px 'DM Mono';color:var(--muted)}.status{display:inline-flex;align-items:center;gap:8px;border-radius:9px;padding:10px 14px;margin-top:17px;background:#283027;color:var(--amber);font:700 15px 'Barlow Condensed';letter-spacing:1.5px}.dot{width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:13px}.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:13px;padding:14px}.card .v{font:600 20px 'DM Mono';margin-top:8px}.card .hint{font-size:10px;color:var(--muted);margin-top:4px}
+.section{margin-top:23px}.section h2{font:700 17px 'Barlow Condensed';letter-spacing:1.3px;margin:0 0 11px;color:var(--gold2)}
+.panel{background:#121812;border:1px solid var(--line);border-radius:14px;padding:15px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #273027;font-size:12px}.row:last-child{border:0}.row span:first-child{color:var(--muted)}.row strong{font:500 12px 'DM Mono';text-align:right}
+input{width:100%;background:#0c120d;color:var(--text);border:1px solid #3c493c;border-radius:9px;padding:12px;font:12px 'DM Mono';outline:none}input:focus{border-color:var(--gold)}button{border:0;border-radius:9px;padding:12px 15px;background:var(--gold);color:#17140b;font:800 13px 'Barlow Condensed';letter-spacing:1px;cursor:pointer}button.secondary{background:#263027;color:var(--text);border:1px solid #3a493b}button:disabled{opacity:.5}
+.actions{display:flex;gap:9px;margin-top:10px}.actions button{flex:1}.note{font-size:11px;color:var(--muted);line-height:1.6;margin:10px 0 0}.signal{font:800 25px 'Barlow Condensed';letter-spacing:1.5px}.buy{color:var(--green)}.sell{color:var(--red)}.wait{color:var(--amber)}.foot{font-size:10px;color:#788477;line-height:1.6;margin-top:20px;text-align:center}
+.err{font-size:11px;color:#ff9a9a;line-height:1.5;margin-top:8px;display:none}.tiny{font-size:10px;color:var(--muted);line-height:1.55}
+@media(max-width:420px){.price{font-size:32px}.wrap{padding-left:12px;padding-right:12px}.grid{gap:8px}.card{padding:11px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="top">
+ <div class="brand"><div class="mark">G</div><div><h1>GOLD SNIPER</h1><div class="sub">XAUUSD • H1 SWING SCANNER</div></div></div>
+ <div class="pill" id="feedPill">FEED NOT CONNECTED</div>
+</header>
+<section class="hero">
+ <div class="label">GOLD SPOT • XAU/USD</div>
+ <div class="price" id="price">— — —</div>
+ <div class="change" id="priceTime">Connect a data feed to begin</div>
+ <div class="status" id="signalStatus"><i class="dot"></i><span id="signalText">WAITING FOR DATA</span></div>
+</section>
+<div class="grid">
+ <div class="card"><div class="label">RSI (14)</div><div class="v" id="rsi">—</div><div class="hint">H1 momentum</div></div>
+ <div class="card"><div class="label">TREND</div><div class="v" id="trend">—</div><div class="hint">20 / 50 EMA</div></div>
+ <div class="card"><div class="label">ENVELOPE</div><div class="v" id="envelope">—</div><div class="hint">20 SMA ± 0.20%</div></div>
+ <div class="card"><div class="label">CANDLES</div><div class="v" id="candle">—</div><div class="hint">Latest H1 pattern</div></div>
+</div>
+<section class="section"><h2>LIVE SIGNAL CHECK</h2><div class="panel">
+ <div class="row"><span>Signal</span><strong class="signal wait" id="signal">WAIT</strong></div>
+ <div class="row"><span>Entry reference</span><strong id="entry">—</strong></div>
+ <div class="row"><span>Stop reference</span><strong id="stop">—</strong></div>
+ <div class="row"><span>Target reference</span><strong id="target">—</strong></div>
+ <div class="row"><span>Setup reason</span><strong id="reason">Waiting for H1 candles</strong></div>
+ <p class="note">Signals are rule-based alerts for review, not guaranteed outcomes. Confirm spread, news, structure and risk before any trade.</p>
+ </div></section>
+<section class="section"><h2>CONNECT YOUR MARKET DATA</h2><div class="panel">
+ <div class="label" style="margin-bottom:8px">TWELVE DATA API KEY</div>
+ <input id="apiKey" type="password" autocomplete="off" placeholder="Paste your API key here">
+ <div class="actions"><button id="connect">CONNECT FEED</button><button class="secondary" id="clear">CLEAR KEY</button></div>
+ <div class="err" id="error"></div>
+ <p class="note">The key is saved only in this browser's local storage and is not included in the GitHub files. A free Twelve Data account/API key may have request limits or delayed data. Check the provider's current XAU/USD availability and plan before relying on it.</p>
+ </div></section>
+<section class="section"><h2>SCANNER RULES</h2><div class="panel">
+ <div class="row"><span>Timeframe</span><strong>H1</strong></div>
+ <div class="row"><span>Market</span><strong>XAU/USD</strong></div>
+ <div class="row"><span>BUY setup</span><strong>Low sweep + bullish candle + RSI confirmation</strong></div>
+ <div class="row"><span>SELL setup</span><strong>High sweep + bearish candle + RSI confirmation</strong></div>
+ <div class="row"><span>Risk reference</span><strong>1.5R target / swing stop</strong></div>
+ </div></section>
+<p class="foot">GOLD SNIPER XAUUSD • Educational decision-support tool • Not financial advice</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let timer=null, candles=[];
+function fmt(n){return Number(n).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function ema(a,p){let k=2/(p+1),v=a[0];for(let i=1;i<a.length;i++)v=a[i]*k+v*(1-k);return v}
+function rsi(a,p=14){let g=0,l=0;for(let i=a.length-p;i<a.length;i++){let d=a[i]-a[i-1];if(d>0)g+=d;else l-=d}return l===0?100:100-100/(1+(g/p)/(l/p))}
+function sma(a,n){return a.slice(-n).reduce((x,y)=>x+y,0)/n}
+function analyze(rows){
+ const c=rows.map(x=>({o:+x.open,h:+x.high,l:+x.low,c:+x.close}));const closes=c.map(x=>x.c),last=c.at(-1),prev=c.at(-2);
+ const rr=rsi(closes),e20=ema(closes.slice(-60),20),e50=ema(closes.slice(-100),50),mid=sma(closes,20),upper=mid*1.002,lower=mid*.998;
+ const prior=c.slice(-21,-1),lo=Math.min(...prior.map(x=>x.l)),hi=Math.max(...prior.map(x=>x.h));
+ const bullEng=last.c>last.o&&prev.c<prev.o&&last.c>=prev.o&&last.o<=prev.c;
+ const bearEng=last.c<last.o&&prev.c>prev.o&&last.c<=prev.o&&last.o>=prev.c;
+ const lowerWick=Math.min(last.o,last.c)-last.l,upperWick=last.h-Math.max(last.o,last.c);
+ const bullPin=lowerWick>Math.abs(last.c-last.o)*1.8&&lowerWick>upperWick*1.4&&last.c>last.o;
+ const bearPin=upperWick>Math.abs(last.c-last.o)*1.8&&upperWick>lowerWick*1.4&&last.c<last.o;
+ const bullSweep=last.l<lo&&last.c>lo, bearSweep=last.h>hi&&last.c<hi;
+ const bullish=(bullSweep||bullEng||bullPin)&&rr<48&&e20>e50;
+ const bearish=(bearSweep||bearEng||bearPin)&&rr>52&&e20<e50;
+ let sig='WAIT',reason='No complete sweep + candle + trend confirmation',stop=null,target=null;
+ if(bullish){sig='BUY';reason=(bullSweep?'Low liquidity sweep; ':'')+(bullEng?'bullish engulfing':bullPin?'bullish rejection':'bullish candle')+'; RSI and EMA confirm';stop=Math.min(...c.slice(-6).map(x=>x.l));target=last.c+(last.c-stop)*1.5}
+ else if(bearish){sig='SELL';reason=(bearSweep?'High liquidity sweep; ':'')+(bearEng?'bearish engulfing':bearPin?'bearish rejection':'bearish candle')+'; RSI and EMA confirm';stop=Math.max(...c.slice(-6).map(x=>x.h));target=last.c-(stop-last.c)*1.5}
+ $('rsi').textContent=rr.toFixed(1);$('trend').textContent=e20>e50?'BULLISH':e20<e50?'BEARISH':'FLAT';
+ $('envelope').textContent=last.c>upper?'ABOVE':last.c<lower?'BELOW':'INSIDE';
+ $('candle').textContent=bullEng?'BULL ENGULF':bearEng?'BEAR ENGULF':bullPin?'BULL REJECTION':bearPin?'BEAR REJECTION':'NO KEY PATTERN';
+ $('signal').textContent=sig;$('signal').className='signal '+sig.toLowerCase();$('signalText').textContent=sig+' SIGNAL';
+ $('signalStatus').style.color=sig==='BUY'?'var(--green)':sig==='SELL'?'var(--red)':'var(--amber)';
+ $('entry').textContent=fmt(last.c);$('stop').textContent=stop?fmt(stop):'—';$('target').textContent=target?fmt(target):'—';$('reason').textContent=reason;
+ $('price').textContent=fmt(last.c);$('priceTime').textContent='Last H1 candle close • '+new Date().toLocaleString();
+}
+async function load(){
+ const key=$('apiKey').value.trim();if(!key)return;
+ try{
+  $('error').style.display='none';$('feedPill').textContent='UPDATING…';
+  const u='https://api.twelvedata.com/time_series?symbol=XAU/USD&interval=1h&outputsize=120&apikey='+encodeURIComponent(key);
+  const res=await fetch(u);const data=await res.json();
+  if(!res.ok||data.status==='error'||!data.values)throw new Error(data.message||'No candle data returned. Check the API key and XAU/USD access.');
+  candles=data.values.slice().reverse();if(candles.length<60)throw new Error('Not enough H1 candles returned to calculate the scanner.');
+  analyze(candles);$('feedPill').textContent='FEED CONNECTED';
+ }catch(e){$('feedPill').textContent='FEED ERROR';$('error').textContent=e.message+' This may be a provider plan, symbol, quota or network issue.';$('error').style.display='block'}
+}
+$('connect').addEventListener('click',()=>{const k=$('apiKey').value.trim();if(!k){$('error').textContent='Enter your API key first.';$('error').style.display='block';return}localStorage.setItem('gs_xau_key',k);if(timer)clearInterval(timer);load();timer=setInterval(load,60000)});
+$('clear').addEventListener('click',()=>{localStorage.removeItem('gs_xau_key');$('apiKey').value='';if(timer)clearInterval(timer);$('feedPill').textContent='FEED NOT CONNECTED';$('price').textContent='— — —';$('signalText').textContent='WAITING FOR DATA'});
+const saved=localStorage.getItem('gs_xau_key');if(saved){$('apiKey').value=saved;load();timer=setInterval(load,60000)}
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
